@@ -218,11 +218,22 @@
     });
 
     yesBtn.addEventListener("click", (evt) => {
-      alert("¡Gracias, amor! 💖 Te prometo que no volverá a pasar.");
-      // Corazones naranjas también al click de "Sí"
-      const rect = yesBtn.getBoundingClientRect();
-      spawnClickHearts(rect.left + rect.width/2, rect.top + rect.height/2);
-    });
+  const modal = document.getElementById("loveModal");
+  modal.style.display = "flex";
+
+  const rect = yesBtn.getBoundingClientRect();
+  spawnClickHearts(rect.left + rect.width / 2, rect.top + rect.height / 2);
+});
+
   </script>
+  <!-- MODAL PERSONALIZADO -->
+<div id="loveModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">×</span>
+    <h2>¡Gracias, mi amor! ❤️</h2>
+    <p>Prometo hacer las cosas mejor cada día, porque tú lo vales todo para mí. 💖</p>
+  </div>
+</div>
+
 </body>
 </html>
