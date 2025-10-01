@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perdóname ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      text-align: center;
+      background: linear-gradient(135deg, #ffe6e6, #ffcccc);
+      color: #b30000;
+      overflow: hidden;
+    }
+
+    .container {
+      margin-top: 8%;
+      animation: fadeIn 2s ease-in-out;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 3em;
+      color: #cc0000;
+      text-shadow: 2px 2px 5px #ffcccc;
+      margin-bottom: 30px;
+    }
+
+    img.main-gif {
+      width: 250px;
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(255, 0, 0, 0.2);
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 18px 36px;
+      font-size: 18px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(204, 0, 0, 0.3);
+      font-weight: bold;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .yes-btn {
+      background: linear-gradient(145deg, #ff4d4d, #e60000);
+      color: white;
+    }
+
+    .no-btn {
+      background: linear-gradient(145deg, #999999, #666666);
+      color: white;
+    }
+
+    .yes-btn:hover {
+      transform: scale(1.1);
+      background: linear-gradient(145deg, #e60000, #cc0000);
+    }
+
+    .no-btn:hover {
+      transform: scale(1.1);
+      background: linear-gradient(145deg, #555, #333);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Overlay para corazones de fondo al iniciar */
+    .heart-overlay {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .rising-heart {
+      position: absolute;
+      bottom: -100px;
+      opacity: 0.9;
+      animation: heartRise linear forwards;
+    }
+
+    @keyframes heartRise {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-150vh) scale(1.2);
+        opacity: 0.7;
+      }
+    }
+
+    /* Corazones que salen al hacer clic (naranjas) */
+    .click-heart {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      pointer-events: none;
+      animation: clickHeartAnim linear forwards;
+      opacity: 0.9;
+    }
+
+    @keyframes clickHeartAnim {
+      0% {
+        transform: translateY(0) scale(0.8);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-200px) scale(1.4);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>¿Me perdonas? 🥺❤️</h1>
+    <img class="main-gif" src="https://media.giphy.com/media/I9XrL9Tc1jpe/giphy.gif" alt="Perdón GIF">
+    <div class="buttons">
+      <button class="yes-btn" id="yes-btn">Sí, mi amor 💘</button>
+      <button class="no-btn" id="no-btn">No 😢</button>
+    </div>
+  </div>
+
+  <div class="heart-overlay" id="heart-overlay"></div>
+
+  <script>
+    // Cuando carga la página, lanza corazones rojos ascendentes
+    window.addEventListener('DOMContentLoaded', () => {
+      const overlay = document.getElementById('heart-overlay');
+      const count = 50;
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('img');
+          heart.src = 'data:image/svg+xml;utf8,\
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 29.6">\
+            <path fill="%23cc0000" d="M23.6,0C20.1,0,16.8,2.1,16,5.4C15.2,2.1,11.9,0,8.4,0C3.8,0,0,3.8,0,8.4\
+            c0,9.4,16,21.2,16,21.2s16-11.8,16-21.2C32,3.8,28.2,0,23.6,0z" />\
+            </svg>';
+          heart.classList.add('rising-heart');
+          const size = 20 + Math.random()*40;
+          heart.style.width = size + 'px';
+          heart.style.left = Math.random() * (window.innerWidth - size) + 'px';
+          heart.style.animationDuration = (4 + Math.random()*2) + 's';
+          overlay.appendChild(heart);
+          // opcional: eliminar después de un tiempo
+          setTimeout(() => {
+            heart.remove();
+          }, 7000);
+        }, i * 200);
+      }
+    });
+
+    // Función para crear corazones naranjas al hacer click
+    function spawnClickHearts(x, y) {
+      const num = 15;
+      for (let i = 0; i < num; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('div');
+          heart.classList.add('click-heart');
+          // color naranja con SVG inline o usando background
+          heart.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 29.6">
+            <path fill="%23ff6600" d="M23.6,0C20.1,0,16.8,2.1,16,5.4C15.2,2.1,11.9,0,8.4,0C3.8,0,0,3.8,0,8.4
+            c0,9.4,16,21.2,16,21.2s16-11.8,16-21.2C32,3.8,28.2,0,23.6,0z" />
+            </svg>`;
+          heart.style.left = x + (Math.random()*80 - 40) + 'px';
+          heart.style.top = y + (Math.random()*80 - 40) + 'px';
+          const scale = 0.6 + Math.random()*0.8;
+          heart.style.transform = `scale(${scale})`;
+          heart.style.animationDuration = (1 + Math.random()*0.5) + 's';
+          document.body.appendChild(heart);
+          setTimeout(() => {
+            heart.remove();
+          }, 1500);
+        }, i * 30);
+      }
+    }
+
+    const yesBtn = document.getElementById("yes-btn");
+    const noBtn = document.getElementById("no-btn");
+    let yesBtnSize = 18;
+
+    noBtn.addEventListener("click", (evt) => {
+      yesBtnSize += 4;
+      yesBtn.style.fontSize = yesBtnSize + "px";
+      yesBtn.style.padding = `${yesBtnSize / 2}px ${yesBtnSize}px`;
+
+      // Crear corazones naranjas alrededor del botón clickeado
+      const rect = noBtn.getBoundingClientRect();
+      spawnClickHearts(rect.left + rect.width/2, rect.top + rect.height/2);
+    });
+
+    yesBtn.addEventListener("click", (evt) => {
+      alert("¡Gracias, amor! 💖 Te prometo que no volverá a pasar.");
+      // Corazones naranjas también al click de "Sí"
+      const rect = yesBtn.getBoundingClientRect();
+      spawnClickHearts(rect.left + rect.width/2, rect.top + rect.height/2);
+    });
+  </script>
+</body>
+</html>
